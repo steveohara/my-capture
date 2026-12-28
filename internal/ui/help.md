@@ -27,7 +27,7 @@ Choosing **(none)** for the video device or the audio input stops it.
 
 - **Cmd+F** on macOS, **Ctrl+F** on Windows, **F** or **F11**: enter or leave full screen.
 - **Double click** the picture: enter or leave full screen.
-- **Escape**: leave full screen.
+- **Escape**: leave full screen. While in full screen the computer will not dim the display, start the screen saver or lock the screen because of inactivity.
 - **C** or **Cmd+Shift+C** on macOS, **Ctrl+Shift+C** on Windows: hide or show the controls. In full screen they are always hidden, and come back as they were when you leave.
 - **A**: step through the aspect modes. This works in full screen, where the controls are hidden.
 - **Cmd+R** on macOS, **Ctrl+R** on Windows: refresh the device lists.

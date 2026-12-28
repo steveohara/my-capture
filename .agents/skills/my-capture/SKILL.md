@@ -77,7 +77,8 @@ Flags:
 
 Use `my-capture -list-devices` first when diagnosing: it shows what the program
 can see without opening the window. Double click the picture, or press `F`, `F11` or
-`Cmd/Ctrl+F`, for full screen; `Escape` leaves it. `C` (or View, Hide Controls / Show Controls, `Cmd/Ctrl+Shift+C`) hides or shows the controls strip in
+`Cmd/Ctrl+F`, for full screen; `Escape` leaves it. While in full screen the
+display is kept awake (no dimming, screen saver or lock from inactivity). `C` (or View, Hide Controls / Show Controls, `Cmd/Ctrl+Shift+C`) hides or shows the controls strip in
 windowed mode. `F1` or the Help menu opens the
 built-in help, and About (application menu on macOS, Help menu on Windows) shows
 the version and a Copy details button for bug reports. `Cmd/Ctrl+R` refreshes

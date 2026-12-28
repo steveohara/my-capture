@@ -271,6 +271,11 @@ the clipboard for a bug report.
 | `Cmd+F` (macOS), `Ctrl+F` (Windows), `F`, `F11` | Enter or leave full screen |
 | Double click the picture | Enter or leave full screen |
 | `Escape` | Leave full screen |
+
+While in full screen the computer will not dim the display, start the screen
+saver or lock the screen because of inactivity. Leaving full screen or quitting
+restores the normal behaviour.
+
 | `C` | Hide or show the controls strip (windowed only; in full screen they are always hidden and come back as they were when you leave) |
 | `A` | Step through the aspect modes. This is how to change them in full screen, where the controls are hidden |
 | `Cmd+R` (macOS), `Ctrl+R` (Windows) | Refresh the device lists |

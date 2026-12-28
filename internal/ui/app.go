@@ -23,7 +23,9 @@
 // Double click the picture, press F or F11, or use the button to enter full
 // screen on the monitor the window is on. Escape, F, F11 or a double click
 // leave it. Drag the window to another monitor before entering full screen
-// to use that monitor.
+// to use that monitor. While in full screen the computer is stopped from
+// dimming, starting the screen saver or locking (see awake_darwin.go and
+// awake_windows.go).
 //
 // THREADING
 // Fyne runs every callback on one main thread, and all state in App is only
@@ -242,6 +244,9 @@ func (a *App) shutdown() {
 	a.quitting.Store(true)
 	close(a.done)
 	close(a.audioJobs)
+	if err := keepAwake(false); err != nil {
+		fmt.Fprintf(os.Stderr, "warning: could not release the screen awake request: %v\n", err)
+	}
 	a.stopVideo()
 	if a.engine != nil {
 		a.engine.Close()
@@ -387,6 +392,12 @@ func (a *App) setFullscreen(on bool) {
 	a.win.SetFullScreen(on)
 	a.fullscreen = on
 	a.applyControls()
+
+	// Nobody touches the keyboard or mouse while watching, so without this
+	// the computer would dim, start the screen saver or lock itself.
+	if err := keepAwake(on); err != nil {
+		fmt.Fprintf(os.Stderr, "warning: could not keep the screen awake: %v\n", err)
+	}
 }
 
 // toggleControls hides the controls strip, or shows it again, in windowed

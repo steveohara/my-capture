@@ -103,6 +103,14 @@ after each choice and whenever the controls are hidden.
 Full screen uses Fyne's `SetFullScreen`, which uses the monitor the window is
 currently on. Moving between monitors is done with the window's own title bar.
 
+While in full screen, `setFullscreen` calls `keepAwake`, so the display does not
+dim and the screen does not lock for lack of input. On macOS it holds an IOKit
+"prevent user idle display sleep" power assertion; on Windows it sets
+`SetThreadExecutionState` with `ES_CONTINUOUS | ES_DISPLAY_REQUIRED` (per
+thread, so it is always called from the Fyne main thread). Both are released on
+leaving full screen and at shutdown, and the operating system drops them if the
+program dies.
+
 ## Environment variables
 
 All configuration is read in `internal/config`. The same text is printed by
